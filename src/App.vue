@@ -13,7 +13,7 @@
  * 动画系统（useReveal/TextReveal/预设）保持不变。
  */
 import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
-import { getVersionBrand } from '@/config/site.config'
+import { getVersionBrand, SHOW_EDITOR_UI } from '@/config/site.config'
 import { useI18n } from '@/i18n'
 import { useVersion } from '@/composables/useVersion'
 import { useTemplates } from '@/composables/useTemplates'
@@ -317,20 +317,23 @@ onBeforeUnmount(() => {
           >{{ labelOf(m) }}</a>
         </nav>
 
-        <!-- 版本切换 -->
-        <VersionToggle class="site-nav__version" />
+        <!-- 选择栏（版本/语言/形态/设备/主题）：仅编辑模式显示（SHOW_EDITOR_UI） -->
+        <template v-if="SHOW_EDITOR_UI">
+          <!-- 版本切换 -->
+          <VersionToggle class="site-nav__version" />
 
-        <!-- 语言切换 -->
-        <LangToggle class="site-nav__lang" />
+          <!-- 语言切换 -->
+          <LangToggle class="site-nav__lang" />
 
-        <!-- 形态切换（滚动长页 / 翻页演示） -->
-        <ModeToggle class="site-nav__mode" />
+          <!-- 形态切换（滚动长页 / 翻页演示） -->
+          <ModeToggle class="site-nav__mode" />
 
-        <!-- 设备切换（桌面版 / 手机版视口模拟） -->
-        <DeviceToggle class="site-nav__device" />
+          <!-- 设备切换（桌面版 / 手机版视口模拟） -->
+          <DeviceToggle class="site-nav__device" />
 
-        <!-- 主题切换（4 主题胶囊选择器） -->
-        <ThemePicker class="site-nav__theme" />
+          <!-- 主题切换（4 主题胶囊选择器） -->
+          <ThemePicker class="site-nav__theme" />
+        </template>
 
         <!-- 移动端汉堡按钮 -->
         <button
@@ -360,14 +363,16 @@ onBeforeUnmount(() => {
           @click="(e) => { closeNav(); onNavClick(e, m) }"
         >{{ labelOf(m) }}</a>
 
-        <!-- 移动端面板内形态切换（桌面导航窄屏隐藏后仍可切换） -->
-        <ModeToggle class="site-nav__mobile-mode" />
+        <!-- 移动端面板内形态/设备/主题切换（仅编辑模式显示） -->
+        <template v-if="SHOW_EDITOR_UI">
+          <ModeToggle class="site-nav__mobile-mode" />
 
-        <!-- 移动端面板内设备切换 -->
-        <DeviceToggle class="site-nav__mobile-device" />
+          <!-- 移动端面板内设备切换 -->
+          <DeviceToggle class="site-nav__mobile-device" />
 
-        <!-- 移动端面板内主题切换（桌面导航窄屏隐藏后移到这里） -->
-        <ThemePicker class="site-nav__mobile-theme" />
+          <!-- 移动端面板内主题切换（桌面导航窄屏隐藏后移到这里） -->
+          <ThemePicker class="site-nav__mobile-theme" />
+        </template>
       </div>
     </header>
 
@@ -402,12 +407,12 @@ onBeforeUnmount(() => {
       </template>
     </main>
 
-    <!-- ======== 嵌入式可收起控制台（网页版 PPT 编辑面板） ======== -->
-    <ConsolePanel />
-
-    <!-- ======== 编辑器高亮层：选中高亮框 + 内联编辑浮层 ======== -->
-    <SelectionBox />
-    <InlineEdit />
+    <!-- ======== 编辑器（控制台/选中框/内联编辑）：仅编辑模式渲染（SHOW_EDITOR_UI） ======== -->
+    <template v-if="SHOW_EDITOR_UI">
+      <ConsolePanel />
+      <SelectionBox />
+      <InlineEdit />
+    </template>
   </div>
 </template>
 

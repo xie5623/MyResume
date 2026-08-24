@@ -1,4 +1,4 @@
-﻿<script setup>
+<script setup>
 /**
  * FooterModule — 页脚（占位内容）
  * 契约：props = { config, lang }；revealed 由 App 装配层驱动 + TextReveal。
@@ -133,8 +133,6 @@ function backToTop() {
         © {{ year }} {{ T('name') }} · {{ T('rights') }}
       </p>
       <p class="footer__made" v-editable="ed('madeWith')">{{ T('madeWith') }}</p>
-      <!-- 版本徽标：确认运行的是哪次构建（build <时间戳>）+ 减少动态诊断 -->
-      <span class="footer__build" :title="'build ' + buildTime + (reducedMotion ? ' | reduced-motion: ON' : ' | reduced-motion: OFF')">{{ buildTime }}<span class="footer__build-diag" :class="{ 'footer__build-diag--on': reducedMotion }">{{ reducedMotion ? ' rM:ON' : ' rM:off' }}</span></span>
     </div>
   </footer>
 </template>
