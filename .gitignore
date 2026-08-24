@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+
+# logs & temp
+*.log
+.DS_Store
+
+# editor / OS
+.vscode/
+.idea/
+Thumbs.db
+
+# local env
+.env.local
+.env.*.local
+
+# temp scripts
+gen-content*.cjs
+tmp-*.cjs
